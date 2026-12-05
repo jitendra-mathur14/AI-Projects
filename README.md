@@ -1,0 +1,22 @@
+# Free AI Resources by Jitendra Mathur
+
+Working files from my reels and posts: AI workflows, prompts, templates and guides you can download and use yourself.
+
+Saw something in a reel? Find it in the table below, open its folder, and download what you need.
+
+## Resources
+
+| # | Resource | What you get | Added |
+|---|---|---|---|
+| 01 | [AI Data-Deck Workflow](01-ai-data-deck-workflow/) | Gemini → NotebookLM → Claude → Gamma: a full data presentation in about 10 minutes. Guide, all prompts, example deck. | Dec 2026 |
+
+*New resources are added at the bottom with the next number.*
+
+## How to download
+
+- **One file:** open the folder, click the file, then click the download button (↓) at the top right.
+- **Everything:** click the green **Code** button on the main page → **Download ZIP**.
+
+## Free to use
+
+Download, use and adapt these for your own work. If you share them, please credit **Jitendra Mathur**.
