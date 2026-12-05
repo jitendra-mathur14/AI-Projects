@@ -19,4 +19,4 @@ Saw something in a reel? Find it in the table below, open its folder, and downlo
 
 ## Free to use
 
-Download, use and adapt these for your own work. If you share them, please credit **Jitendra Mathur**.
+Download, use, adapt and share these, even for commercial work. Keep the credit to **Jitendra Mathur**. Released under the [MIT License](LICENSE).
