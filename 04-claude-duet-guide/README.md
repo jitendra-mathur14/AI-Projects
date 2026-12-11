@@ -34,15 +34,17 @@ This folder is the companion to my Claude Duet reel: the step-by-step guide, the
 
 ## How to get Claude Duet: 5 steps
 
-Claude Duet is a **research preview**, launched on 21 October 2026. Right now it is open through a waitlist.
+Claude Duet launched on 21 October 2026 as a research preview in the US. It is now available in **153 countries, including India**. There is no waitlist anymore.
 
-1. **Have a paid Claude plan:** Pro, Max or Ultra.
-2. **Use a US Claude account.** The preview is available in the US only for now.
-3. **Join the waitlist** on the [Claude Duet product page](https://claude.com/product/claude-duet) by selecting **Join the waitlist**, or get an invitation from someone who already uses Claude Duet.
-4. **Accept the invitation and sign in** to the Claude Duet app or web with the same Claude account.
+1. **Have a paid Claude plan:** Pro, Max, Ultra or Team. The Free plan is not eligible.
+2. **Be in a supported country.** Eligibility depends on the country where your paid plan is billed. India, the US, Canada, Australia and Japan are all supported.
+3. **Get the app** for iPhone, Android or Mac from the [Claude Duet product page](https://claude.com/product/claude-duet), or use it on the web at [claude.ai/duet](https://claude.ai/duet).
+4. **Sign in** with your existing Claude account.
 5. **Connect your apps** (Gmail, Calendar, Drive, Slack and so on). Apps you already connected in Claude carry over.
 
-> **Outside the US?** Claude Duet is not available in your country yet. Keep your Claude plan ready and watch Anthropic's announcements for a wider rollout.
+> **On a Team plan?** An owner turns it on under *Organization settings > Products > Claude Duet*. If no owner chooses, it turns on automatically on 17 December 2026.
+>
+> **In the UK, Switzerland or the EU?** Not supported yet. Anthropic says it is working on it.
 
 ## The $500 weekly credit
 
@@ -51,7 +53,7 @@ Claude Duet is a **research preview**, launched on 21 October 2026. Right now it
 | Amount | **$500 USD each week**, up to **$3,500 USD in total** (raised from $3,000) |
 | Dates | 23 November 2026 to **8 January 2027, 11:59 PM PT** (extended from 31 December 2026) |
 | Daily cap | Up to $75 USD every 24 hours (shown on my usage screen) |
-| Who gets it | **Select US accounts** that had both Claude Duet and a paid plan (Pro, Max, Ultra or Team) before 23 November 2026. Enterprise is not included. |
+| Who gets it | **Select accounts only**, chosen by Anthropic. The official terms list accounts that had Claude Duet and a paid plan before 23 November 2026, and Enterprise is not included. Not every account has it, so check yours. |
 | How it's used | It is used before your plan limits. When the week's credit is gone, Duet uses your normal plan limits. |
 | Unused credit | Expires at each weekly reset. It does not roll over. |
 | Not covered | Claude Cowork sessions, Claude Code sessions that Duet starts, fast mode, Claude Fable on Pro and Team Standard seats, and long context that needs usage credits |

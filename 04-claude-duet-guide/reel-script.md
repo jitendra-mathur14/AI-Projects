@@ -12,7 +12,7 @@ The reel is 49 seconds, in Hinglish. Each line is shown with an English translat
 | 0:33 | Connectors, plugins के साथ ये काम करता है, connect हो जाता है आपके most of the apps के साथ, आप तुरंत उसके साथ काम करना start कर दोगे। | It works with connectors and plugins, connects to most of your apps, and you can start working with it right away. | Connected apps, 5,441 plugins, adding a plugin |
 | 0:41 | ऐसी AI hacks और AI news related सारी information के लिए आप मुझे follow कर सकते हैं, मेरा नाम है जितेंद्र माथुर। | For more AI hacks and AI news, follow me. My name is Jitendra Mathur. | Recap and Follow card |
 
-**Note on the credit:** the $500 weekly credit goes to select US accounts only. See the [main guide](README.md#the-500-weekly-credit) for the exact terms.
+**Note on the credit:** the $500 weekly credit goes to select accounts only, so check yours in Settings > Usage. See the [main guide](README.md#the-500-weekly-credit) for the exact terms.
 
 ---
 
