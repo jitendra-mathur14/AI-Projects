@@ -1,0 +1,166 @@
+// =====================================================================
+// DuPont and ROCE decomposition — DAX measures
+// Table name: Financials (one row per year, loaded from the Excel table)
+// Set number formats: margins/burdens/ROE/ROCE as %, turnover/multiplier as decimal (0.000)
+// =====================================================================
+
+// ---------- Base measures ----------
+Total Revenue = SUM ( Financials[Revenue] )
+Total EBIT = SUM ( Financials[EBIT] )
+Total PBT = SUM ( Financials[PBT] )
+Total PAT = SUM ( Financials[PAT] )
+Total Buyback = SUM ( Financials[Buyback] )
+
+Avg Total Assets =
+DIVIDE ( SUM ( Financials[Opening Total Assets] ) + SUM ( Financials[Closing Total Assets] ), 2 )
+
+Avg Equity =
+DIVIDE ( SUM ( Financials[Opening Equity] ) + SUM ( Financials[Closing Equity] ), 2 )
+
+Avg Debt =
+DIVIDE ( SUM ( Financials[Opening Debt] ) + SUM ( Financials[Closing Debt] ), 2 )
+
+Avg Capital Employed = [Avg Equity] + [Avg Debt]
+
+// ---------- 3-step DuPont ----------
+Net Margin = DIVIDE ( [Total PAT], [Total Revenue] )
+Asset Turnover = DIVIDE ( [Total Revenue], [Avg Total Assets] )
+Equity Multiplier = DIVIDE ( [Avg Total Assets], [Avg Equity] )
+ROE = [Net Margin] * [Asset Turnover] * [Equity Multiplier]
+ROE Check = DIVIDE ( [Total PAT], [Avg Equity] )        // must equal ROE
+
+// ---------- 5-step DuPont ----------
+Tax Burden = DIVIDE ( [Total PAT], [Total PBT] )
+Interest Burden = DIVIDE ( [Total PBT], [Total EBIT] )
+EBIT Margin = DIVIDE ( [Total EBIT], [Total Revenue] )
+ROE 5-Step =
+[Tax Burden] * [Interest Burden] * [EBIT Margin] * [Asset Turnover] * [Equity Multiplier]
+
+// ---------- ROCE ----------
+Capital Turnover = DIVIDE ( [Total Revenue], [Avg Capital Employed] )
+ROCE = [EBIT Margin] * [Capital Turnover]
+
+// ---------- The buyback trap ----------
+// ROE as it would have been if the buyback had not reduced equity in that year
+ROE ex Buyback = DIVIDE ( [Total PAT], [Avg Equity] + [Total Buyback] / 2 )
+ROE Lift from Buyback = [ROE] - [ROE ex Buyback]
+
+// =====================================================================
+// Waterfall: ROE bridge from first year to last year
+// Step 1 — New Table (Modeling > New table):
+// =====================================================================
+Bridge 3 Steps =
+DATATABLE (
+    "Step", STRING, "Sort", INTEGER,
+    {
+        { "Starting ROE", 0 },
+        { "Net margin", 1 },
+        { "Asset turnover", 2 },
+        { "Equity multiplier", 3 }
+    }
+)
+// Sort the Step column by Sort (Column tools > Sort by column).
+
+// Step 2 — Measure on the Bridge 3 Steps table:
+Bridge 3 Value =
+VAR FirstYr = CALCULATE ( MIN ( Financials[Year Num] ), REMOVEFILTERS ( Financials ) )
+VAR LastYr  = CALCULATE ( MAX ( Financials[Year Num] ), REMOVEFILTERS ( Financials ) )
+VAR R0 = CALCULATE ( [ROE], REMOVEFILTERS ( Financials ), Financials[Year Num] = FirstYr )
+VAR R1 = CALCULATE ( [ROE], REMOVEFILTERS ( Financials ), Financials[Year Num] = LastYr )
+VAR StepName = SELECTEDVALUE ( 'Bridge 3 Steps'[Step] )
+VAR C0 =
+    SWITCH (
+        StepName,
+        "Net margin",        CALCULATE ( [Net Margin],        REMOVEFILTERS ( Financials ), Financials[Year Num] = FirstYr ),
+        "Asset turnover",    CALCULATE ( [Asset Turnover],    REMOVEFILTERS ( Financials ), Financials[Year Num] = FirstYr ),
+        "Equity multiplier", CALCULATE ( [Equity Multiplier], REMOVEFILTERS ( Financials ), Financials[Year Num] = FirstYr )
+    )
+VAR C1 =
+    SWITCH (
+        StepName,
+        "Net margin",        CALCULATE ( [Net Margin],        REMOVEFILTERS ( Financials ), Financials[Year Num] = LastYr ),
+        "Asset turnover",    CALCULATE ( [Asset Turnover],    REMOVEFILTERS ( Financials ), Financials[Year Num] = LastYr ),
+        "Equity multiplier", CALCULATE ( [Equity Multiplier], REMOVEFILTERS ( Financials ), Financials[Year Num] = LastYr )
+    )
+RETURN
+    100 * IF (
+        StepName = "Starting ROE",
+        R0,
+        ( R1 - R0 ) * DIVIDE ( LN ( DIVIDE ( C1, C0 ) ), LN ( DIVIDE ( R1, R0 ) ) )
+    )
+// Returns values in points (14.1 = 14.1%). Set a DYNAMIC format string (see below).
+
+// Dynamic format string for Bridge 3 Value (Measure tools > Format > Dynamic):
+// IF (
+//     SELECTEDVALUE ( 'Bridge 3 Steps'[Step] ) IN { "Net margin", "Asset turnover", "Equity multiplier" },
+//     "+0.0"" pp"";-0.0"" pp""",
+//     "0.0""%"""
+// )
+// Waterfall visual: Category = 'Bridge 3 Steps'[Step], Y-axis = [Bridge 3 Value].
+// The visual's Total bar is the ending ROE. Format as %.
+
+// =====================================================================
+// 5-step bridge (same pattern)
+// =====================================================================
+Bridge 5 Steps =
+DATATABLE (
+    "Step", STRING, "Sort", INTEGER,
+    {
+        { "Starting ROE", 0 },
+        { "Tax burden", 1 },
+        { "Interest burden", 2 },
+        { "EBIT margin", 3 },
+        { "Asset turnover", 4 },
+        { "Equity multiplier", 5 }
+    }
+)
+
+Bridge 5 Value =
+VAR FirstYr = CALCULATE ( MIN ( Financials[Year Num] ), REMOVEFILTERS ( Financials ) )
+VAR LastYr  = CALCULATE ( MAX ( Financials[Year Num] ), REMOVEFILTERS ( Financials ) )
+VAR R0 = CALCULATE ( [ROE], REMOVEFILTERS ( Financials ), Financials[Year Num] = FirstYr )
+VAR R1 = CALCULATE ( [ROE], REMOVEFILTERS ( Financials ), Financials[Year Num] = LastYr )
+VAR StepName = SELECTEDVALUE ( 'Bridge 5 Steps'[Step] )
+VAR C0 =
+    SWITCH (
+        StepName,
+        "Tax burden",        CALCULATE ( [Tax Burden],        REMOVEFILTERS ( Financials ), Financials[Year Num] = FirstYr ),
+        "Interest burden",   CALCULATE ( [Interest Burden],   REMOVEFILTERS ( Financials ), Financials[Year Num] = FirstYr ),
+        "EBIT margin",       CALCULATE ( [EBIT Margin],       REMOVEFILTERS ( Financials ), Financials[Year Num] = FirstYr ),
+        "Asset turnover",    CALCULATE ( [Asset Turnover],    REMOVEFILTERS ( Financials ), Financials[Year Num] = FirstYr ),
+        "Equity multiplier", CALCULATE ( [Equity Multiplier], REMOVEFILTERS ( Financials ), Financials[Year Num] = FirstYr )
+    )
+VAR C1 =
+    SWITCH (
+        StepName,
+        "Tax burden",        CALCULATE ( [Tax Burden],        REMOVEFILTERS ( Financials ), Financials[Year Num] = LastYr ),
+        "Interest burden",   CALCULATE ( [Interest Burden],   REMOVEFILTERS ( Financials ), Financials[Year Num] = LastYr ),
+        "EBIT margin",       CALCULATE ( [EBIT Margin],       REMOVEFILTERS ( Financials ), Financials[Year Num] = LastYr ),
+        "Asset turnover",    CALCULATE ( [Asset Turnover],    REMOVEFILTERS ( Financials ), Financials[Year Num] = LastYr ),
+        "Equity multiplier", CALCULATE ( [Equity Multiplier], REMOVEFILTERS ( Financials ), Financials[Year Num] = LastYr )
+    )
+RETURN
+    100 * IF (
+        StepName = "Starting ROE",
+        R0,
+        ( R1 - R0 ) * DIVIDE ( LN ( DIVIDE ( C1, C0 ) ), LN ( DIVIDE ( R1, R0 ) ) )
+    )
+// Returns values in points (14.1 = 14.1%). Set a DYNAMIC format string (see below).
+
+
+// Dynamic format string for Bridge 5 Value:
+// IF (
+//     SELECTEDVALUE ( 'Bridge 5 Steps'[Step] ) IN { "Tax burden", "Interest burden", "EBIT margin", "Asset turnover", "Equity multiplier" },
+//     "+0.0"" pp"";-0.0"" pp""",
+//     "0.0""%"""
+// )
+
+// ---------- Optional: year-on-year leverage contribution (for pointing at FY24) ----------
+EM Contribution YoY =
+VAR ThisYr = SELECTEDVALUE ( Financials[Year Num] )
+VAR R1 = [ROE]
+VAR R0 = CALCULATE ( [ROE], REMOVEFILTERS ( Financials ), Financials[Year Num] = ThisYr - 1 )
+VAR E1 = [Equity Multiplier]
+VAR E0 = CALCULATE ( [Equity Multiplier], REMOVEFILTERS ( Financials ), Financials[Year Num] = ThisYr - 1 )
+RETURN
+    IF ( ISBLANK ( R0 ), BLANK (), ( R1 - R0 ) * DIVIDE ( LN ( DIVIDE ( E1, E0 ) ), LN ( DIVIDE ( R1, R0 ) ) ) )
