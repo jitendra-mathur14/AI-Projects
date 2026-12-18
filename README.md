@@ -13,6 +13,7 @@ Saw something in a reel? Find it in the table below, open its folder, and downlo
 | 03 | [LinkedIn Easy Apply Assistant](03-linkedin-easy-apply-assistant/) | A Claude skill: upload your resume, answer a few questions, and Claude finds matching LinkedIn Easy Apply jobs and fills the forms, with you confirming every Submit. Skill file, templates, install steps. | Dec 2026 |
 | 04 | [Claude Duet Guide](04-claude-duet-guide/) | Claude Duet, the AI agent you message from your phone: what it does, how to get it in 5 steps, and the $500 weekly credit terms. Carousel PDF, slides, screenshots, reel script. | Dec 2026 |
 | 05 | [DuPont & ROCE Decomposition](05-dupont-roce-decomposition/) | ROE rose from 14% to 18%, but was it good news? A Power BI dashboard that splits ROE into its parts. Dashboard file, 5-year Excel data with answer key, DAX measures. | Dec 2026 |
+| 06 | [Free Background Remover: Photo + Video](06-free-background-remover/) | Remove or replace any photo or video background for free with BiRefNet and Robust Video Matting. 10-slide guide (with Claude or on your own), photo and video scripts. | Dec 2026 |
 
 *New resources are added at the bottom with the next number.*
 

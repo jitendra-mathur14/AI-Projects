@@ -1,0 +1,5 @@
+rembg[cpu,cli]
+onnxruntime
+opencv-python
+numpy
+pillow
