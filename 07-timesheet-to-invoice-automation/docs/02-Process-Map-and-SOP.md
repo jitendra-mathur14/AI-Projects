@@ -1,5 +1,7 @@
 # Process Map and SOP: Timesheet-to-Invoice
 
+![Weekly flow](../process-flow.svg)
+
 ## As-is (manual)
 
 ```mermaid

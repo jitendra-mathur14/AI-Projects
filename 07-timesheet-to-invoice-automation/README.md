@@ -4,10 +4,17 @@
 
 Staffing firms bill clients from the hours approved in the client's Vendor Management System (VMS). Before invoicing, a billing analyst compares that export line by line with the workers' own timesheets and the contract rate card. The two rarely agree: rates change late, overtime gets booked as regular time, approvers forget to approve, and lines go missing or appear twice. Because clients usually want every timesheet for the week on one invoice, one bad line holds up the whole bill.
 
+## How it works
+
+![Timesheet-to-invoice automation flow](process-flow.svg)
+
+Every week, three files go in: the client's VMS export, the workers' own timesheets, and the rate card with purchase orders. A Python script runs 8 checks on every line. Clean lines go straight to invoicing. Every problem line goes on hold with its error, its owner and the fix written out, and the owner gets an email. Once the owner fixes it, the next run checks the line again and moves it to billing. Power BI tracks both paths.
+
 ## What's in this folder
 
 | File | What it is |
 |---|---|
+| [`process-flow.svg`](process-flow.svg) | The workflow diagram above |
 | [`Timesheet-to-Invoice-Tracker.xlsx`](Timesheet-to-Invoice-Tracker.xlsx) | Weekly tracker: VMS lines, exceptions with owners, invoice summary, KPIs and a manual-vs-automated business case (all formulas; edit the yellow input cells) |
 | [`scripts/reconcile.py`](scripts/reconcile.py) | The automation: runs 8 checks on every line and splits them into ready-to-bill and on-hold |
 | [`scripts/test_reconcile.py`](scripts/test_reconcile.py) | Proof test: compares what the script caught with the answer key |

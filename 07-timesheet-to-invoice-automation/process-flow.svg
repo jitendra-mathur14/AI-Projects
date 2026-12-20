@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 640" width="680" height="640" font-family="Arial, Helvetica, sans-serif">
+<title>Timesheet-to-invoice automation flow</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#878787" stroke-width="1.5"/></marker></defs>
+<rect width="680" height="640" fill="#FFFFFF"/>
+<text x="340" y="26" text-anchor="middle" font-size="17" font-weight="bold" fill="#2C2C2C">Timesheet-to-invoice automation: weekly flow</text>
+<rect x="50" y="50" width="180" height="56" rx="8" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/><text x="140.0" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#2C2C2C">VMS export</text><text x="140.0" y="92" text-anchor="middle" font-size="12.5" fill="#5E5E5E">Client-approved hours</text>
+<rect x="250" y="50" width="180" height="56" rx="8" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/><text x="340.0" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#2C2C2C">Internal timesheets</text><text x="340.0" y="92" text-anchor="middle" font-size="12.5" fill="#5E5E5E">Worker-submitted hours</text>
+<rect x="450" y="50" width="180" height="56" rx="8" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/><text x="540.0" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#2C2C2C">Rate card + POs</text><text x="540.0" y="92" text-anchor="middle" font-size="12.5" fill="#5E5E5E">Contract rates, limits</text>
+<path d="M140 106 L140 128 L260 128 L260 148" stroke="#878787" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<line x1="340" y1="106" x2="340" y2="148" stroke="#878787" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M540 106 L540 128 L420 128 L420 148" stroke="#878787" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="190" y="150" width="300" height="56" rx="8" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/><text x="340.0" y="172" text-anchor="middle" font-size="15" font-weight="bold" fill="#2C2C2C">Python script: 8 checks</text><text x="340.0" y="192" text-anchor="middle" font-size="12.5" fill="#5E5E5E">Hours, rate, OT, PO, approvals, duplicates</text>
+<path d="M290 206 L290 232 L200 232 L200 258" stroke="#878787" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M390 206 L390 232 L480 232 L480 258" stroke="#878787" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="80" y="260" width="240" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="200.0" y="282" text-anchor="middle" font-size="15" font-weight="bold" fill="#085041">Ready to bill: 439</text><text x="200.0" y="302" text-anchor="middle" font-size="12.5" fill="#0F6E56">90.7% with no human touch</text>
+<rect x="360" y="260" width="240" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/><text x="480.0" y="282" text-anchor="middle" font-size="15" font-weight="bold" fill="#712B13">On hold: 45</text><text x="480.0" y="302" text-anchor="middle" font-size="12.5" fill="#993C1D">Error, owner, fix written</text>
+<line x1="200" y1="316" x2="200" y2="368" stroke="#878787" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<line x1="480" y1="316" x2="480" y2="368" stroke="#878787" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="80" y="370" width="240" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="200.0" y="392" text-anchor="middle" font-size="15" font-weight="bold" fill="#085041">Invoice next day</text><text x="200.0" y="412" text-anchor="middle" font-size="12.5" fill="#0F6E56">$627,153 ready to bill</text>
+<rect x="360" y="370" width="240" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/><text x="480.0" y="392" text-anchor="middle" font-size="15" font-weight="bold" fill="#712B13">Owner gets an email</text><text x="480.0" y="412" text-anchor="middle" font-size="12.5" fill="#993C1D">Power Automate or n8n</text>
+<line x1="200" y1="426" x2="200" y2="478" stroke="#878787" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<line x1="480" y1="426" x2="480" y2="478" stroke="#878787" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="80" y="480" width="240" height="56" rx="8" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/><text x="200.0" y="502" text-anchor="middle" font-size="15" font-weight="bold" fill="#2C2C2C">Power BI dashboard</text><text x="200.0" y="522" text-anchor="middle" font-size="12.5" fill="#5E5E5E">KPIs for both paths</text>
+<rect x="360" y="480" width="240" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/><text x="480.0" y="502" text-anchor="middle" font-size="15" font-weight="bold" fill="#712B13">Owner fixes it</text><text x="480.0" y="522" text-anchor="middle" font-size="12.5" fill="#993C1D">Next run re-checks the line</text>
+<path d="M600 508 L628 508 L628 178 L492 178" stroke="#878787" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="80" y="572" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="102" y="584" font-size="12.5" fill="#5E5E5E">Ready path</text>
+<rect x="200" y="572" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D"/>
+<text x="222" y="584" font-size="12.5" fill="#5E5E5E">Exception path, loops back to the script</text>
+<text x="340" y="618" text-anchor="middle" font-size="11.5" fill="#878787">Kestrelpoint Staffing (fictional) - 484 records, 4 billing weeks</text>
+</svg>
