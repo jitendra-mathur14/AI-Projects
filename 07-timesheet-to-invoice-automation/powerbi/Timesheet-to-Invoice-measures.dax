@@ -1,0 +1,35 @@
+// Timesheet-to-Invoice KPI measures
+// Tables: InvoiceLines  = outputs/invoice_lines.csv
+//         Exceptions    = outputs/exceptions.csv
+//         POs           = data/purchase_orders.csv
+// Expected values on the dummy data are in the comment after each measure.
+
+Lines Ready = COUNTROWS ( InvoiceLines )                                         // 439
+Exception Count = COUNTROWS ( Exceptions )                                       // 45
+Records Checked = [Lines Ready] + [Exception Count]                              // 484
+Touchless Rate = DIVIDE ( [Lines Ready], [Records Checked] )                     // 90.7%
+Exception Rate = DIVIDE ( [Exception Count], [Records Checked] )                 // 9.3%
+
+Amount Ready = SUM ( InvoiceLines[invoice_amount] )                              // $627,153.08
+Amount On Hold = SUM ( Exceptions[amount_on_hold] )                              // $69,226.60
+Amount On Hold % = DIVIDE ( [Amount On Hold], [Amount Ready] + [Amount On Hold] ) // 9.9%
+
+Pay Cost = SUM ( InvoiceLines[pay_cost] )                                        // $414,311.00
+Gross Margin = SUM ( InvoiceLines[gross_margin] )                                // $212,842.08
+Gross Margin % = DIVIDE ( [Gross Margin], [Amount Ready] )                       // 33.9%
+
+Hours Billed = SUM ( InvoiceLines[reg_hours] ) + SUM ( InvoiceLines[ot_hours] )  // 17,482
+OT Hours = SUM ( InvoiceLines[ot_hours] )                                        // 274
+OT Share = DIVIDE ( [OT Hours], [Hours Billed] )                                 // 1.6%
+Avg Invoice per Worker-Week = DIVIDE ( [Amount Ready], [Lines Ready] )           // $1,428.59
+
+PO Remaining =
+    SUMX (
+        POs,
+        VAR ThisPO = POs[po_number]
+        VAR Billed =
+            CALCULATE ( SUM ( InvoiceLines[invoice_amount] ), InvoiceLines[po_number] = ThisPO )
+        RETURN POs[po_limit] - POs[spent_before_nov] - Billed
+    )                                                                            // total $383,546.92; PO-BRF-2026-07 = $500.00
+// Use PO Remaining in a table visual with POs[po_number] to see each PO.
+// If you create a relationship POs[po_number] -> InvoiceLines[po_number], keep it; the measure still works.

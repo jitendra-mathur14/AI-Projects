@@ -1,0 +1,46 @@
+record_id,source,client,worker_id,worker_name,week_ending,error_type,detail,amount_on_hold,suggested_action,owner
+VMS-00481,VMS,Orvanta Logistics,W1013,Liam Joshi,2026-11-07,DUPLICATE_ENTRY,same worker + week already exported (cost center ORV-CC4),1508.0,Remove duplicate line in VMS / ask client to void it,Billing analyst
+VMS-00047,VMS,Orvanta Logistics,W1047,Ira Joshi,2026-11-07,HOURS_MISMATCH,VMS 40 h vs internal 38 h,1488.0,Confirm hours with worker and client approver,Recruiter
+VMS-00064,VMS,Medivale Health Systems,W1064,Priya Reyes,2026-11-07,MISSING_APPROVAL,status 'Pending Approval',1736.0,Send approval reminder to client approver,Client approver
+TS-00056,Internal,Medivale Health Systems,W1056,Maya Lopez,2026-11-07,MISSING_IN_VMS,"40 h submitted, no VMS line",1736.0,Ask client VMS admin to add or release the line,Account manager
+VMS-00059,VMS,Medivale Health Systems,W1059,Grace Ali,2026-11-07,OT_SPLIT_ERROR,50 reg + 0 OT; expected 40 reg + 10 OT (under-billing 217.00),2387.0,Ask client to re-split regular vs overtime hours,Billing analyst
+VMS-00106,VMS,Brightforge Manufacturing,W1106,Meera Shah,2026-11-07,RATE_MISMATCH,VMS rate 27.95 vs rate card 30.45,1218.0,Check latest SOW/rate change; correct VMS rate,Account manager
+VMS-00162,VMS,Orvanta Logistics,W1042,Mason Ali,2026-11-14,HOURS_MISMATCH,VMS 45 h vs internal 53 h,1767.0,Confirm hours with worker and client approver,Recruiter
+VMS-00232,VMS,Brightforge Manufacturing,W1112,Zara Bennett,2026-11-14,HOURS_MISMATCH,VMS 40 h vs internal 32 h,1380.0,Confirm hours with worker and client approver,Recruiter
+VMS-00138,VMS,Orvanta Logistics,W1018,Leah Chen,2026-11-14,MISSING_APPROVAL,status 'Pending Approval',1020.0,Send approval reminder to client approver,Client approver
+VMS-00192,VMS,Medivale Health Systems,W1072,Kabir Brooks,2026-11-14,MISSING_APPROVAL,status 'Pending Approval',1736.0,Send approval reminder to client approver,Client approver
+VMS-00239,VMS,Brightforge Manufacturing,W1119,Isaac Joshi,2026-11-14,MISSING_APPROVAL,status 'Pending Approval',1800.0,Send approval reminder to client approver,Client approver
+TS-00123,Internal,Orvanta Logistics,W1003,Elena Joshi,2026-11-14,MISSING_IN_VMS,"40 h submitted, no VMS line",1488.0,Ask client VMS admin to add or release the line,Account manager
+TS-00194,Internal,Medivale Health Systems,W1074,Ethan Mehta,2026-11-14,MISSING_IN_VMS,"40 h submitted, no VMS line",1736.0,Ask client VMS admin to add or release the line,Account manager
+VMS-00139,VMS,Orvanta Logistics,W1019,Lucas Bennett,2026-11-14,OT_SPLIT_ERROR,45 reg + 0 OT; expected 40 reg + 5 OT (under-billing 93.00),1767.0,Ask client to re-split regular vs overtime hours,Billing analyst
+VMS-00155,VMS,Orvanta Logistics,W1035,Sana Patel,2026-11-14,OT_SPLIT_ERROR,42 reg + 0 OT; expected 40 reg + 2 OT (under-billing 37.20),1599.6,Ask client to re-split regular vs overtime hours,Billing analyst
+VMS-00199,VMS,Medivale Health Systems,W1079,Anya Nguyen,2026-11-14,PO_MISSING,no PO number on the VMS line,1736.0,Get PO number from client procurement,Account manager
+VMS-00171,VMS,Medivale Health Systems,W1051,Ryan Turner,2026-11-14,RATE_MISMATCH,VMS rate 31.00 vs rate card 27.50,1100.0,Check latest SOW/rate change; correct VMS rate,Account manager
+VMS-00219,VMS,Brightforge Manufacturing,W1099,Aarav Lopez,2026-11-14,RATE_MISMATCH,VMS rate 27.95 vs rate card 30.45,1218.0,Check latest SOW/rate change; correct VMS rate,Account manager
+VMS-00482,VMS,Medivale Health Systems,W1084,Lucas Hughes,2026-11-21,DUPLICATE_ENTRY,same worker + week already exported (cost center MED-CC3),1736.0,Remove duplicate line in VMS / ask client to void it,Billing analyst
+VMS-00484,VMS,Medivale Health Systems,W1054,Priya Patel,2026-11-21,DUPLICATE_ENTRY,same worker + week already exported (cost center MED-CC2),2281.6,Remove duplicate line in VMS / ask client to void it,Billing analyst
+VMS-00303,VMS,Medivale Health Systems,W1063,Kabir Kapoor,2026-11-21,HOURS_MISMATCH,VMS 40 h vs internal 38 h,1736.0,Confirm hours with worker and client approver,Recruiter
+VMS-00328,VMS,Medivale Health Systems,W1088,Tara Reyes,2026-11-21,HOURS_MISMATCH,VMS 44 h vs internal 36 h,1996.4,Confirm hours with worker and client approver,Recruiter
+VMS-00340,VMS,Brightforge Manufacturing,W1100,Lucas Silva,2026-11-21,HOURS_MISMATCH,VMS 40 h vs internal 32 h,1800.0,Confirm hours with worker and client approver,Recruiter
+VMS-00281,VMS,Orvanta Logistics,W1041,Leah Silva,2026-11-21,MISSING_APPROVAL,status 'Pending Approval',1020.0,Send approval reminder to client approver,Client approver
+VMS-00306,VMS,Medivale Health Systems,W1066,Lucas Turner,2026-11-21,MISSING_APPROVAL,status 'Pending Approval',1736.0,Send approval reminder to client approver,Client approver
+VMS-00354,VMS,Brightforge Manufacturing,W1114,Ethan Turner,2026-11-21,MISSING_APPROVAL,status 'Pending Approval',1674.75,Send approval reminder to client approver,Client approver
+TS-00248,Internal,Orvanta Logistics,W1008,Rohan Silva,2026-11-21,MISSING_IN_VMS,"40 h submitted, no VMS line",1020.0,Ask client VMS admin to add or release the line,Account manager
+TS-00355,Internal,Brightforge Manufacturing,W1115,Isaac Shah,2026-11-21,MISSING_IN_VMS,"40 h submitted, no VMS line",1380.0,Ask client VMS admin to add or release the line,Account manager
+VMS-00246,VMS,Orvanta Logistics,W1006,Ethan Bennett,2026-11-21,OT_SPLIT_ERROR,42 reg + 0 OT; expected 40 reg + 2 OT (under-billing 37.20),1599.6,Ask client to re-split regular vs overtime hours,Billing analyst
+VMS-00253,VMS,Orvanta Logistics,W1013,Liam Joshi,2026-11-21,OT_SPLIT_ERROR,42 reg + 0 OT; expected 40 reg + 2 OT (under-billing 29.00),1247.0,Ask client to re-split regular vs overtime hours,Billing analyst
+VMS-00336,VMS,Brightforge Manufacturing,W1096,Mason Reyes,2026-11-21,PO_MISSING,no PO number on the VMS line,1800.0,Get PO number from client procurement,Account manager
+VMS-00278,VMS,Orvanta Logistics,W1038,Aarav Kapoor,2026-11-21,RATE_MISMATCH,VMS rate 31.00 vs rate card 29.00,1160.0,Check latest SOW/rate change; correct VMS rate,Account manager
+VMS-00483,VMS,Brightforge Manufacturing,W1105,Grace Garcia,2026-11-28,DUPLICATE_ENTRY,same worker + week already exported (cost center BRF-CC4),1380.0,Remove duplicate line in VMS / ask client to void it,Billing analyst
+VMS-00384,VMS,Orvanta Logistics,W1024,Grace Lopez,2026-11-28,HOURS_MISMATCH,VMS 40 h vs internal 36 h,1020.0,Confirm hours with worker and client approver,Recruiter
+VMS-00439,VMS,Medivale Health Systems,W1079,Anya Nguyen,2026-11-28,HOURS_MISMATCH,VMS 28 h vs internal 24 h,1215.2,Confirm hours with worker and client approver,Recruiter
+VMS-00475,VMS,Brightforge Manufacturing,W1115,Isaac Shah,2026-11-28,HOURS_MISMATCH,VMS 32 h vs internal 38 h,1104.0,Confirm hours with worker and client approver,Recruiter
+VMS-00393,VMS,Orvanta Logistics,W1033,Liam Hughes,2026-11-28,MISSING_APPROVAL,status 'Pending Approval',1339.2,Send approval reminder to client approver,Client approver
+VMS-00450,VMS,Medivale Health Systems,W1090,Amara Silva,2026-11-28,OT_SPLIT_ERROR,45 reg + 0 OT; expected 40 reg + 5 OT (under-billing 68.75),1306.25,Ask client to re-split regular vs overtime hours,Billing analyst
+VMS-00431,VMS,Medivale Health Systems,W1071,Maya Silva,2026-11-28,PO_MISSING,no PO number on the VMS line,1100.0,Get PO number from client procurement,Account manager
+VMS-00451,VMS,Brightforge Manufacturing,W1091,Jonah Mehta,2026-11-28,PO_OVER_LIMIT,"PO-BRF-2026-07 has 500.00 left; line is 1,800.00",1800.0,Request PO increase / change order from client,Account manager
+VMS-00452,VMS,Brightforge Manufacturing,W1092,Isaac Joshi,2026-11-28,PO_OVER_LIMIT,"PO-BRF-2026-07 has 500.00 left; line is 1,800.00",1800.0,Request PO increase / change order from client,Account manager
+VMS-00453,VMS,Brightforge Manufacturing,W1093,Sofia Okafor,2026-11-28,PO_OVER_LIMIT,"PO-BRF-2026-07 has 500.00 left; line is 1,800.00",1800.0,Request PO increase / change order from client,Account manager
+VMS-00412,VMS,Medivale Health Systems,W1052,Priya Nguyen,2026-11-28,RATE_MISMATCH,VMS rate 45.40 vs rate card 43.40,1736.0,Check latest SOW/rate change; correct VMS rate,Account manager
+VMS-00461,VMS,Brightforge Manufacturing,W1101,Jonah Rao,2026-11-28,RATE_MISMATCH,VMS rate 43.50 vs rate card 45.00,1800.0,Check latest SOW/rate change; correct VMS rate,Account manager
+VMS-00480,VMS,Brightforge Manufacturing,W1120,Sofia Brooks,2026-11-28,RATE_MISMATCH,VMS rate 28.95 vs rate card 30.45,1218.0,Check latest SOW/rate change; correct VMS rate,Account manager
