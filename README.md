@@ -14,6 +14,7 @@ Saw something in a reel? Find it in the table below, open its folder, and downlo
 | 04 | [Claude Duet Guide](04-claude-duet-guide/) | Claude Duet, the AI agent you message from your phone: what it does, how to get it in 5 steps, and the $500 weekly credit terms. Carousel PDF, slides, screenshots, reel script. | Dec 2026 |
 | 05 | [DuPont & ROCE Decomposition](05-dupont-roce-decomposition/) | ROE rose from 14% to 18%, but was it good news? A Power BI dashboard that splits ROE into its parts. Dashboard file, 5-year Excel data with answer key, DAX measures. | Dec 2026 |
 | 06 | [Free Background Remover: Photo + Video](06-free-background-remover/) | Remove or replace any photo or video background for free with BiRefNet and Robust Video Matting. 10-slide guide (with Claude or on your own), photo and video scripts. | Dec 2026 |
+| 07 | [Timesheet-to-Invoice Automation](07-timesheet-to-invoice-automation/) | A staffing firm's weekly VMS vs timesheet check, automated: 45 billing errors caught, 90.7% of lines ready to invoice untouched. Python script + proof test, Excel tracker, dummy data, project charter, process map, SOP, business case, Power Automate / n8n steps, DAX measures. | Dec 2026 |
 
 *New resources are added at the bottom with the next number.*
 

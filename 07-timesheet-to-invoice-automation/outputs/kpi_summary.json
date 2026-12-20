@@ -1,0 +1,22 @@
+{
+  "vms_lines": 479,
+  "internal_timesheets": 480,
+  "records_checked": 484,
+  "clean_lines_ready_to_bill": 439,
+  "exception_records": 45,
+  "touchless_rate_pct": 90.7,
+  "amount_ready_to_invoice": 627153.08,
+  "amount_on_hold": 69226.6,
+  "gross_margin_ready": 212842.08,
+  "gross_margin_pct": 33.9,
+  "exceptions_by_type": {
+    "DUPLICATE_ENTRY": 4,
+    "HOURS_MISMATCH": 9,
+    "MISSING_APPROVAL": 8,
+    "MISSING_IN_VMS": 5,
+    "OT_SPLIT_ERROR": 6,
+    "PO_MISSING": 3,
+    "PO_OVER_LIMIT": 3,
+    "RATE_MISMATCH": 7
+  }
+}
